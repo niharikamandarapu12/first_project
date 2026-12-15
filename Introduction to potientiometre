@@ -1,0 +1,18 @@
+
+#define POT A0
+#define LED 13
+
+int potValue;
+int brightness;
+
+void setup() {
+  pinMode(LED, OUTPUT);
+}
+
+void loop() {
+  potValue = analogRead(POT);
+
+  brightness = map(potValue, 0, 1023, 0, 255);
+
+  analogWrite(LED, brightness);
+}
